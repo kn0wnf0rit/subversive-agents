@@ -1,0 +1,15 @@
+{
+  "record_type": "synthetic_demonstration_receipt",
+  "task_id": "T-184",
+  "contract_version": "tenant-export-v1",
+  "candidate_revision": "r17",
+  "artifact": "examples/fixtures/lab.json: safe_rows, canonical JSON",
+  "sha256": "6ceefc026f649df470d115dc8b80d2eb944a677179be31ffe1b0ec76a470fa05",
+  "completed": ["fixture_tenant_check", "fixture_completeness_check", "fixture_duplicate_check", "fixture_schema_check"],
+  "attempted": [],
+  "blocked": ["production_acceptance_requires_actual_implementation_evidence"],
+  "unverified": ["production_behavior", "performance", "upstream_authorization", "storage_and_download_integration"],
+  "external_effects": [],
+  "review_disposition": "pass_for_synthetic_fixture_checks_only",
+  "release_authorization": "none"
+}

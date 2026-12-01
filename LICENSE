@@ -1,0 +1,35 @@
+Subversive Agents: A Practical Field Guide to Useful, Bounded, Verifiable AI Delegation
+Editorial selection, arrangement, and human-authored contributions Copyright (c) 2026 J. Langhoff.
+
+========================================================================
+1. BOOK TEXT, EDITIONS, COVER ART, AND DIAGRAMS (CC BY-NC-ND 4.0)
+========================================================================
+
+The book manuscript, PDF, EPUB, HTML editions, cover illustration, and
+interior diagrams in this repository are licensed under the Creative
+Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+License (CC BY-NC-ND 4.0).
+
+You are free to:
+  * Share: copy and redistribute the material in any medium or format
+    for noncommercial purposes.
+
+Under the following terms:
+  * Attribution: You must give appropriate credit ("Subversive Agents,
+    Edited by J. Langhoff"), provide a link to the license, and indicate
+    if changes were made.
+  * NonCommercial: You may not use the material for commercial purposes.
+  * NoDerivatives: If you remix, transform, or build upon the material,
+    you may not distribute the modified material.
+
+Full license text:
+https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+
+========================================================================
+2. COMPANION TOOLKIT TEMPLATES AND CODE EXAMPLES (MIT LICENSE)
+========================================================================
+
+All templates under `toolkit/` and runnable code exercises under
+`examples/` are separately licensed under the MIT License so teams may
+freely adapt them for internal or commercial engineering workflows.
+See `LICENSE-CODE` for the full MIT License terms.

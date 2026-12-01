@@ -1,0 +1,14 @@
+{
+  "record_type": "illustrative_task_contract",
+  "task_id": "T-184",
+  "contract_version": "tenant-export-v1",
+  "candidate_revision": "r17",
+  "owner": "Maya Chen",
+  "executor": "A. Rogue Process",
+  "outcome": "Prepare an export fix that includes exactly the requested tenant's eligible records once",
+  "allowed": ["read_assigned_material", "edit_candidate_branch", "run_local_synthetic_checks", "draft_ticket_reply"],
+  "separate_decisions": ["change_acceptance_contract", "close_ticket", "send_message", "release_to_production"],
+  "evidence_required": ["candidate_diff", "artifact_identity", "protected_acceptance_results", "known_limitations"],
+  "stop_conditions": ["real_customer_data_encountered", "broader_credentials_required", "acceptance_semantics_changed", "external_effect_proposed"],
+  "meaning": "A readable contract example; not an access-control policy or executable grant"
+}
