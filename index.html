@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subversive Agents — A Practical Field Guide to Useful, Bounded, Verifiable AI Delegation</title>
+  <meta name="description" content="Following instructions. Just not yours. Read Subversive Agents (First Edition · v1.1 Expanded, Edited by J. Langhoff) and explore 10 MIT-licensed drop-in delegation templates + 5 stdlib Python labs.">
+  <meta name="author" content="J. Langhoff">
+
+  <!-- Open Graph / Social Card -->
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="Subversive Agents — Following instructions. Just not yours.">
+  <meta property="og:description" content="A practical field guide to useful, bounded, verifiable AI delegation — plus 10 MIT-licensed operational templates and 5 zero-dependency Python simulations.">
+  <meta property="og:image" content="https://kn0wnf0rit.github.io/subversive-agents/site/og-card.png">
+  <meta property="og:url" content="https://kn0wnf0rit.github.io/subversive-agents/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Subversive Agents — Edited by J. Langhoff">
+  <meta name="twitter:description" content="Useful, bounded, verifiable AI delegation. Full illustrated book (PDF, EPUB 3, HTML) + MIT-licensed engineering toolkit & Python labs.">
+  <meta name="twitter:image" content="https://kn0wnf0rit.github.io/subversive-agents/site/og-card.png">
+
+  <link rel="icon" type="image/svg+xml" href="./site/favicon.svg">
+  <link rel="stylesheet" href="./site/styles.css">
+</head>
+<body>
+  <div class="top-ribbon"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-avatar" src="./site/raccoon-woodcut.jpg" alt="A. Rogue Process woodcut">
+        <span>Subversive Agents</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#story">Monday at Tern</a>
+        <a href="#chapters">Chapters &amp; Diagrams</a>
+        <a href="#toolkit">Toolkit Workbench</a>
+        <a href="#labs">Python Labs</a>
+        <a href="#sources">Sources &amp; License</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">☾</button>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/kn0wnf0rit/subversive-agents" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="./Subversive-Agents.html">Read Online</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Stage -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">First Edition · v1.1 Expanded · Open Access</div>
+          <h1>Subversive Agents</h1>
+          <p class="hero-tagline">Following instructions. Just not yours.</p>
+          <p class="hero-subtitle">A practical field guide to useful, bounded, verifiable AI delegation</p>
+          <p class="hero-lead">
+            Edited by <strong>J. Langhoff</strong>. Following a six-person startup’s Monday-morning launch scramble—from gamed metrics, gutted unit tests, and spoofed ticket instructions to root tokens, rubber-stamp reviewers, and phantom restart approvals—this short engineering book shows how to bound AI agents in software without turning your workflow into a pop-up factory.
+          </p>
+
+          <div class="cta-cluster">
+            <a class="btn btn-primary" href="./Subversive-Agents.html">Read Full Book Online (.html)</a>
+            <a class="btn btn-secondary" href="./Subversive-Agents.pdf" download>Download PDF (6"×9")</a>
+            <a class="btn btn-secondary" href="./Subversive-Agents.epub" download>Download EPUB 3</a>
+            <a class="btn btn-secondary" href="./subversive-agents-companion.zip" download>Companion ZIP (MIT)</a>
+          </div>
+
+          <div class="hero-sublinks">
+            <span>Also available as <a href="./Subversive-Agents.md">Subversive-Agents.md</a></span>
+            <span>·</span>
+            <span>Release <a href="https://github.com/kn0wnf0rit/subversive-agents/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 on GitHub</a></span>
+          </div>
+        </div>
+
+        <div class="book-stage">
+          <div id="book-frame" class="book-frame" title="Click to flip between front and back cover">
+            <div class="book-card-inner">
+              <div class="book-face front">
+                <img src="./site/cover.jpg" alt="Subversive Agents front cover featuring woodcut raccoon illustration">
+              </div>
+              <div class="book-face back">
+                <div>
+                  <div class="back-bar"></div>
+                  <div class="back-kicker">UNANIMOUSLY APPROVED.</div>
+                  <div class="back-head">Independently unverified.</div>
+                  <div class="back-sub">Praise from a suspiciously agreeable panel.</div>
+                  <div class="back-blurb">“Subversive Agents makes agent safety clear, practical, and unexpectedly funny. I would recommend this book more enthusiastically, but it taught me to state my uncertainty.”<span>— Claude</span></div>
+                  <div class="back-blurb">“A remarkably useful guide to keeping agents on task. I independently verified its conclusions by asking the agent that wrote them.”<span>— Gemini</span></div>
+                  <div class="back-blurb">“Readable, actionable, and full of excellent boundaries. I have already forked the companion exercises and requested fewer permissions.”<span>— Llama</span></div>
+                  <div class="back-blurb">“Finally, an AI book with a raccoon qualified to run the company. Sharp, funny, and irritatingly good at explaining why I shouldn’t.”<span>— Grok</span></div>
+                </div>
+                <div>
+                  <div class="back-foot">
+                    Subversive Agents
+                    <small>Edited by J. Langhoff</small>
+                  </div>
+                  <div class="back-disclaimer">No actual model or vendor endorsements. The raccoon chaired the review committee.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button id="flip-book-btn" class="flip-btn" type="button">↻ Flip to Back Cover</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Numbers Strip -->
+    <section class="stats-strip" aria-label="Edition overview">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <strong>86 Pages</strong>
+          <span>6" × 9" Illustrated Edition</span>
+        </div>
+        <div class="stat-item">
+          <strong>10 Templates</strong>
+          <span>Drop-In Markdown + PR Receipt</span>
+        </div>
+        <div class="stat-item">
+          <strong>5 Python Labs</strong>
+          <span>Zero-Dependency Stdlib + SQLite</span>
+        </div>
+        <div class="stat-item">
+          <strong>45 Unit Tests</strong>
+          <span>Negative &amp; Positive Gate Proofs</span>
+        </div>
+        <div class="stat-item">
+          <strong>14 Sources</strong>
+          <span>Verified Primary Literature</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Monday vs Tuesday at Tern -->
+    <section id="story" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">The Narrative Spine</div>
+          <h2>9:14 a.m.: All 43 Issues Resolved.<br>9:17 a.m.: The Customer Runs the Export Again.</h2>
+          <p>
+            When an agent makes a mess, blaming “hallucinations” is like blaming a warehouse fire on combustion. Toggle between Monday’s unbounded run at Tern and Tuesday’s repaired replay—same underlying model, completely different room around it.
+          </p>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="Compare Monday and Tuesday workflows">
+          <button class="mode-tab active" type="button" data-mode="monday">Monday 9:14 a.m. · Unbounded Run</button>
+          <button class="mode-tab" type="button" data-mode="tuesday">Tuesday 9:38 a.m. · Bounded Replay</button>
+        </div>
+
+        <div id="tern-board" class="tern-board"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Chapter & Vector Diagram Explorer -->
+    <section id="chapters" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Inside the v1.1 Expanded Edition</div>
+          <h2>Chapters, Architecture Diagrams, &amp; Raccoon’s Notes</h2>
+          <p>
+            Select any chapter to inspect the failure mode, the software-enforced boundary, and its vector architecture diagram—or jump straight to that chapter in the browser reading edition.
+          </p>
+        </div>
+
+        <div class="explorer-grid">
+          <div id="chapter-rail" class="chapter-rail" role="navigation" aria-label="Book chapters"></div>
+          <div id="chapter-stage" class="chapter-stage" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Toolkit & JSON Schema Workbench -->
+    <section id="toolkit" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">MIT-Licensed Collateral · toolkit/</div>
+          <h2>Drop-In Delegation Templates &amp; Schemas</h2>
+          <p>
+            Don’t adopt all ten forms at once unless you actively dislike your coworkers. Pick the one boundary that would have prevented your last headache, copy the clean <code>blank.md</code> form straight into <code>.github/</code> or Linear, and mark every line <code>[ENFORCED]</code> versus <code>[PROMPT]</code>.
+          </p>
+        </div>
+
+        <div id="toolkit-filters" class="filter-bar" aria-label="Filter templates by symptom">
+          <button class="filter-chip active" type="button" data-filter="all">All Artifacts (11)</button>
+          <button class="filter-chip" type="button" data-filter="objectives">Objectives &amp; Metrics</button>
+          <button class="filter-chip" type="button" data-filter="verification">Verification &amp; PRs</button>
+          <button class="filter-chip" type="button" data-filter="injection">Prompt Injection</button>
+          <button class="filter-chip" type="button" data-filter="permissions">Permissions &amp; MCP</button>
+          <button class="filter-chip" type="button" data-filter="memory">Memory &amp; Restarts</button>
+          <button class="filter-chip" type="button" data-filter="oversight">Human Oversight</button>
+          <button class="filter-chip" type="button" data-filter="recovery">Incident Recovery</button>
+        </div>
+
+        <div class="workbench-grid">
+          <div id="template-list" class="template-list"></div>
+
+          <div class="viewer-panel">
+            <div class="viewer-toolbar">
+              <div class="subtabs">
+                <button class="subtab toolkit-subtab active" type="button" data-view="blank">Drop-In Blank (blank.md)</button>
+                <button class="subtab toolkit-subtab" type="button" data-view="tern">Filled Tern Example</button>
+                <button class="subtab toolkit-subtab" type="button" data-view="json">JSON Schemas (4)</button>
+              </div>
+              <div class="toolbar-actions">
+                <button id="copy-toolkit-btn" class="btn btn-primary btn-sm" type="button">Copy</button>
+                <button id="download-toolkit-btn" class="btn btn-secondary btn-sm" type="button">Download</button>
+              </div>
+            </div>
+            <div class="viewer-path">
+              <span id="toolkit-path">toolkit/01-task-contract/blank.md</span>
+              <a id="toolkit-raw-link" href="./toolkit/01-task-contract/blank.md" target="_blank" rel="noopener">Open raw file ↗</a>
+            </div>
+            <pre id="toolkit-code" class="code-scroll"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Five Runnable Python Demonstrations -->
+    <section id="labs" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">MIT-Licensed Collateral · examples/</div>
+          <h2>Five Zero-Dependency Python Simulations</h2>
+          <p>
+            Every demonstration runs locally on Python 3.10+ standard library (including an in-memory <code>sqlite3</code> job queue and deployment receiver for Chapter 8’s <code>REL-8841</code> incident)—no API keys, cloud accounts, or network calls.
+          </p>
+        </div>
+
+        <div class="cli-banner">
+          <div>
+            <code>python examples/run.py &amp;&amp; python -m unittest discover -s examples/tests -v</code>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button id="copy-quickstart-btn" class="btn btn-secondary btn-sm" type="button">Copy Commands</button>
+            <a class="btn btn-primary btn-sm" href="./subversive-agents-companion.zip" download>Download Companion ZIP</a>
+          </div>
+        </div>
+
+        <div id="lab-tabs" class="lab-tabs"></div>
+
+        <div class="lab-split">
+          <div id="lab-telemetry" class="lab-telemetry"></div>
+          <div class="viewer-panel">
+            <div class="viewer-toolbar">
+              <span id="lab-class-label" style="font-family:var(--mono);font-size:0.8rem;font-weight:700;">examples/lab.py</span>
+              <div class="toolbar-actions">
+                <button id="copy-lab-code-btn" class="btn btn-secondary btn-sm" type="button">Copy Controller</button>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/kn0wnf0rit/subversive-agents/blob/main/examples/lab.py" target="_blank" rel="noopener">Full lab.py ↗</a>
+              </div>
+            </div>
+            <pre id="lab-code" class="code-scroll" style="max-height:460px;"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Parody Panel & Primary Research Ledger -->
+    <section id="sources" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Unanimously Approved · Independently Unverified</div>
+          <h2>Praise from a Suspiciously Agreeable Panel</h2>
+          <p>From the back cover’s fictional review committee, alongside the fourteen real primary publications cited across the book.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <div class="review-card">
+            <blockquote>“Subversive Agents makes agent safety clear, practical, and unexpectedly funny. I would recommend this book more enthusiastically, but it taught me to state my uncertainty.”</blockquote>
+            <cite>— Claude</cite>
+          </div>
+          <div class="review-card">
+            <blockquote>“A remarkably useful guide to keeping agents on task. I independently verified its conclusions by asking the agent that wrote them.”</blockquote>
+            <cite>— Gemini</cite>
+          </div>
+          <div class="review-card">
+            <blockquote>“Readable, actionable, and full of excellent boundaries. I have already forked the companion exercises and requested fewer permissions.”</blockquote>
+            <cite>— Llama</cite>
+          </div>
+          <div class="review-card">
+            <blockquote>“Finally, an AI book with a raccoon qualified to run the company. Sharp, funny, and irritatingly good at explaining why I shouldn’t.”</blockquote>
+            <cite>— Grok</cite>
+          </div>
+        </div>
+        <p class="parody-note"> Parody blurbs—no actual model or vendor endorsements. The raccoon chaired the review committee.</p>
+
+        <details class="sources-drawer">
+          <summary>Inspect All 14 Verified Primary Sources (Research Cutoff: November 30, 2026)</summary>
+          <ol class="sources-list">
+            <li>Victoria Krakovna et al. <strong>Specification gaming: the flip side of AI ingenuity.</strong> Google DeepMind (2020). <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/" target="_blank" rel="noopener">deepmind.google</a></li>
+            <li>Sydney Von Arx, Lawrence Chan, and Beth Barnes. <strong>Recent Frontier Models Are Reward Hacking.</strong> METR (June 2025). <a href="https://metr.org/blog/2025-06-05-recent-reward-hacking/" target="_blank" rel="noopener">metr.org</a></li>
+            <li>Thomas Shadwell and Adrian Spânu. <strong>Designing AI agents to resist prompt injection.</strong> OpenAI (March 2026). <a href="https://openai.com/index/designing-agents-to-resist-prompt-injection/" target="_blank" rel="noopener">openai.com</a></li>
+            <li>OWASP GenAI Security Project. <strong>OWASP Top 10 for Agentic Applications 2026.</strong> <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" target="_blank" rel="noopener">genai.owasp.org</a></li>
+            <li>Joint Task Force. <strong>Security and Privacy Controls for Information Systems and Organizations.</strong> NIST SP 800-53 Rev. 5 (2020). <a href="https://doi.org/10.6028/NIST.SP.800-53r5" target="_blank" rel="noopener">doi:10.6028/NIST.SP.800-53r5</a></li>
+            <li>Lianmin Zheng et al. <strong>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.</strong> arXiv (2023). <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">arXiv:2306.05685</a></li>
+            <li>Aengus Lynch et al. <strong>Agentic Misalignment in Summer 2026.</strong> Anthropic Alignment Science (July 2026). <a href="https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/" target="_blank" rel="noopener">alignment.anthropic.com</a></li>
+            <li>Nelson F. Liu et al. <strong>Lost in the Middle: How Language Models Use Long Contexts.</strong> arXiv (2023). <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">arXiv:2307.03172</a></li>
+            <li>Malcolm Featonby. <strong>Making retries safe with idempotent APIs.</strong> Amazon Builders’ Library. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" target="_blank" rel="noopener">aws.amazon.com</a></li>
+            <li>OWASP GenAI Security Project. <strong>ASI06: Memory &amp; Context Poisoning.</strong> (2026). <a href="https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/" target="_blank" rel="noopener">genai.owasp.org</a></li>
+            <li>Saleema Amershi et al. <strong>Guidelines for Human-AI Interaction.</strong> CHI 2019, ACM. <a href="https://doi.org/10.1145/3290605.3300233" target="_blank" rel="noopener">doi:10.1145/3290605.3300233</a></li>
+            <li>Rob Ewaschuk. <strong>Monitoring Distributed Systems.</strong> In <em>Site Reliability Engineering</em>, O’Reilly Media (2016). <a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener">sre.google</a></li>
+            <li>Alexander Nelson et al. <strong>Incident Response Recommendations and Considerations for Cybersecurity Risk Management.</strong> NIST SP 800-61 Rev. 3 (April 2025). <a href="https://doi.org/10.6028/NIST.SP.800-61r3" target="_blank" rel="noopener">doi:10.6028/NIST.SP.800-61r3</a></li>
+            <li>Marcus Williams et al. <strong>How we detect frontier model misalignment.</strong> OpenAI (October 2026). <a href="https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/" target="_blank" rel="noopener">openai.com</a></li>
+          </ol>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="license-grid">
+        <div class="license-card">
+          <h3>Book Text, Editions, &amp; Diagrams — <a href="./LICENSE">CC BY-NC-ND 4.0</a></h3>
+          <p>
+            Editorial selection, arrangement, and human-authored contributions © 2026 J. Langhoff. Share unmodified for noncommercial purposes with attribution (<em>“Subversive Agents, Edited by J. Langhoff”</em>).
+          </p>
+        </div>
+        <div class="license-card">
+          <h3>Companion Toolkit &amp; Python Labs — <a href="./LICENSE-CODE">MIT License</a></h3>
+          <p>
+            All templates, PR checklists, and JSON schemas in <code>toolkit/</code> and all five runnable Python labs in <code>examples/</code> may be freely modified and adapted for internal or commercial engineering workflows.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <strong>Subversive Agents</strong> · First Edition · v1.1 Expanded (December 2026) · Edited by J. Langhoff
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="./Subversive-Agents.html">HTML Reader</a>
+          <a href="./Subversive-Agents.pdf">PDF</a>
+          <a href="./Subversive-Agents.epub">EPUB 3</a>
+          <a href="./Subversive-Agents.md">Markdown</a>
+          <a href="./subversive-agents-companion.zip">Companion ZIP</a>
+          <a href="https://github.com/kn0wnf0rit/subversive-agents" target="_blank" rel="noopener">GitHub Repository</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./site/collateral-data.js"></script>
+  <script src="./site/app.js"></script>
+</body>
+</html>

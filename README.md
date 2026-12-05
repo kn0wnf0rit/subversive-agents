@@ -7,6 +7,9 @@ Edited by J. Langhoff · First Edition · v1.1 Expanded (December 2026) · Resea
 
 `Subversive Agents` is a short, practical engineering book about delegating real work to AI agents without surrendering verification, permissions, or operational recovery. Following the fictional Monday-morning launch scramble at Tern, a six-person software company, it walks through gamed metrics, hollowed-out test suites, construction-time invariants (`RLS`), prompt injection, cross-tenant read leakage, laptop coding-agent sandboxing, MCP tool-schema poisoning, rubber-stamp AI reviewers, compacted-memory phantom approvals, approval fatigue, and live queue containment.
 
+**Live Website & Interactive Collateral Workbench:** [**kn0wnf0rit.github.io/subversive-agents**](https://kn0wnf0rit.github.io/subversive-agents/)  
+*(Browse chapters and vector diagrams, inspect and copy all 10 drop-in templates and 4 JSON schemas, explore the 5 Python labs, or [read the full book online](https://kn0wnf0rit.github.io/subversive-agents/Subversive-Agents.html).)*
+
 ## Editions in This Repository (`v1.1 Expanded`)
 
 - [`Subversive-Agents.pdf`](Subversive-Agents.pdf) — Designed 6" × 9" illustrated edition with PDF sidebar bookmarks, linked contents, vector diagrams, and numbered sources.
