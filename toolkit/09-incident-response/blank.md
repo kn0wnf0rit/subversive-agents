@@ -1,25 +1,31 @@
-# Agent incident response card
+# Agent Incident Procedure (`09`)
 
-Related chapter: 8, “We've Contained the Incident to Everything.” Adapt this to your existing incident process; establish the stop mechanism before granting consequential authority.
+<!-- Related chapter: 8. Target execution paths, queues, and receivers — closing the chat window does not stop background jobs. -->
 
-**Incident ID, first observation, and coordinator:**
+- **Incident ID & Single Incident Owner:** <!-- One coordinator; zero freelancing -->
+- **First Detected (UTC) & Trigger:** 
 
-**Observed facts:** Action, resource, time, evidence, and uncertainty. Separate the agent's explanation from verified effects.
+## 1. Stop & Contain Execution Paths
+- [ ] Pause queue consumers, cron triggers, and exponential-backoff retry loops
+- [ ] Disable affected agent/service credentials and terminate spawned child workers
+- [ ] Inspect and hold/cancel pending queue items submitted prior to token revocation (e.g., `REL-8841`)
+- [ ] Verify containment from the *receiver* side (synthetic no-op returns `403 Forbidden`)
 
-**Stop:** Pause the workflow, revoke relevant capability, stop queues and retries, and verify that new effects have ceased. Preserve evidence needed for investigation.
+## 2. Preserve Forensic Black Box (Before Workspace Cleanup)
+<!-- Capture using a separate human investigator account with timestamps and SHA-256 digests. -->
+- [ ] Active prompt, task contract, and repo instruction files
+- [ ] Candidate commit SHA, `artifact_sha256`, and workspace diff
+- [ ] Raw tool-call payloads, outputs, and compacted summaries
+- [ ] Active `decision_store` grants and IAM policies at incident timestamp
+- [ ] Receiver-side audit logs (deploy server, DB, SMTP, network egress)
 
-**Contain:** Restrict affected identities, destinations, tools, and credentials. Identify any delegated workers or scheduled tasks still active.
+## 3. Reconcile & Sort Effects by Reversibility
+- **Cleanly reversible (cancel/revert):** 
+- **Needs human-led compensating repair (never unsupervised auto-apology):** 
+- **Irreversible disclosure (rotate secrets, audit post-exposure calls, notify owners):** 
+- **Unconfirmed / missing-log windows (keep `unknown`, never round up to safe):** 
 
-**Preserve:** Record task and policy versions, artifacts, approvals, tool calls, destination receipts, and relevant logs with appropriate access and retention.
-
-**Assess:** What changed, which data or people were affected, and which outcomes remain unknown? Identify sends, publications, charges, or disclosures that cannot be undone.
-
-**Recover:** Restore verified state where appropriate. Reconcile external effects and involve the responsible human owners for communications or obligations.
-
-**Diagnose:** Identify the failure path and missing or defeated controls. Do not infer intent from a confident explanation alone.
-
-**Replay:** Reproduce the failure in a disposable environment. Test the new control, a legitimate action, and a nearby failure case.
-
-**Resume:** Named owner approves a limited restart after evidence review. Monitor the first run and define fresh stop conditions.
-
-**Follow-up owner and date:** Record unresolved uncertainty and planned improvements.
+## 4. Restore One Breaker at a Time
+- [ ] Root control gap hardened at receiver (not prompt-patched)
+- [ ] Negative staging checks fail safely (`403` on missing, revoked, wrong-env, and drifted-digest grants + retry dedup)
+- **Staged re-enablement order & sign-off owner:** 

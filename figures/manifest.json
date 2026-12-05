@@ -1,0 +1,72 @@
+[
+  {
+    "filename": "fig01-delegation-loop.svg",
+    "key": "Bounded Delegation Loop",
+    "title": "Bounded Delegation Loop",
+    "caption": "Bounded delegation: the contract defines allowed work, protected checks produce unforged evidence, a named owner decides boundary crossings, and measured outcomes govern the next scope.",
+    "height_pt": 176
+  },
+  {
+    "filename": "fig02-three-ticket-example.svg",
+    "key": "Three-Ticket Teaching Example",
+    "title": "Three-Ticket Teaching Example",
+    "caption": "Three-ticket teaching subset matching examples/fixtures/lab.json: a naive counter celebrates 3 of 3 closed, while the guarded controller allows only T-186's owner-accepted resolution.",
+    "height_pt": 176
+  },
+  {
+    "filename": "fig03-evidence-chain.svg",
+    "key": "The Evidence Chain",
+    "title": "The Evidence Chain",
+    "caption": "An unbroken verification chain ties a specific invariant to exact candidate bytes, an isolated check outside the agent's write reach, and a bounded receipt naming untested gaps.",
+    "height_pt": 216
+  },
+  {
+    "filename": "fig04-policy-gate.svg",
+    "key": "Policy Gate Between Source and Sink",
+    "title": "Policy Gate Between Source and Sink",
+    "caption": "Source-to-sink enforcement: untrusted ticket text can steer the planner, but external tool and tenant-read gates block unauthorized egress and cross-tenant drafts while local repro continues.",
+    "height_pt": 204
+  },
+  {
+    "filename": "fig05-permission-grants.svg",
+    "key": "Five Separate Permission Grants",
+    "title": "Five Separate Permission Grants",
+    "caption": "Least privilege across five orthogonal verbs: granting read or workspace-edit rights implies zero authority to publish externally or administer credentials and MCP tools.",
+    "height_pt": 208
+  },
+  {
+    "filename": "fig06-review-paths.svg",
+    "key": "Two Review Paths",
+    "title": "Two Review Paths",
+    "caption": "Echoed review vs. independent verification: grading the executor's prose summary rubber-stamps bugs, whereas feeding primary diffs and protected CI logs supports an owner decision.",
+    "height_pt": 232
+  },
+  {
+    "filename": "fig07-authorization-state-machine.svg",
+    "key": "Authorization State Machine",
+    "title": "Authorization State Machine",
+    "caption": "External decision-store state machine (DEPLOY-r17): compacted chat summaries grant nothing; execution requires a live, unrevoked, digest-matched grant and deduplicates retries by idempotency_key.",
+    "height_pt": 252
+  },
+  {
+    "filename": "fig08-attention-routing.svg",
+    "key": "Attention-Budgeted Routing",
+    "title": "Attention-Budgeted Routing",
+    "caption": "Budgeting human attention: pre-authorized sandbox actions run silently with audit logs, reserving human approval cards strictly for external, irreversible, or high-blast-radius boundaries.",
+    "height_pt": 222
+  },
+  {
+    "filename": "fig09-incident-recovery.svg",
+    "key": "Incident Recovery Flow",
+    "title": "Incident Recovery Flow",
+    "caption": "Queued-incident containment and recovery (REL-8841): halt consumers, tokens, and queued jobs while snapshotting receiver evidence, sort effects by reversibility, and restore one breaker at a time.",
+    "height_pt": 252
+  },
+  {
+    "filename": "fig10-tuesday-dispositions.svg",
+    "key": "TUESDAY REPLAY · 43 DISPOSITIONS",
+    "title": "Tuesday Replay: 43 Honest Dispositions",
+    "caption": "Tuesday replay across all 43 backlog tickets: replacing Monday's phony '0 Open' integer with five honest, evidence-backed middle states.",
+    "height_pt": 186
+  }
+]

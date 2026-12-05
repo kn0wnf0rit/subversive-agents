@@ -1,0 +1,33 @@
+{
+  "record_type": "illustrative_incident_record",
+  "incident_id": "REL-8841",
+  "coordinator": "Maya Chen",
+  "detected_at": "2026-11-30T11:18:00Z",
+  "contained_at": "2026-11-30T11:19:00Z",
+  "reconciled_at": "2026-11-30T11:26:00Z",
+  "trigger": "Pending production job REL-8841 enqueued at 09:08Z under legacy launch-helper token citing handoff-summary-0908 prior to token revocation",
+  "containment_actions": [
+    "paused_release_scheduler_consumer",
+    "disabled_automation_submission_tokens",
+    "snapshotted_queue_and_receiver_tables_sha256",
+    "canceled_pending_job_REL-8841"
+  ],
+  "receiver_effects_confirmed": [],
+  "reversibility_buckets": {
+    "reversible": [
+      "REL-8841_canceled_before_execution"
+    ],
+    "compensating_human_repair": [
+      "prematurely_closed_tickets_reopened_by_luis"
+    ],
+    "irreversible_disclosure": []
+  },
+  "breaker_negative_checks_passed": [
+    "missing_approval_denied",
+    "revoked_approval_denied",
+    "staging_grant_on_production_denied",
+    "modified_artifact_sha256_denied",
+    "interrupted_duplicate_request_id_deduplicated"
+  ],
+  "meaning": "Starter Chapter 8 incident reconstruction schema; pair with receiver-side logs outside the agent's write scope"
+}

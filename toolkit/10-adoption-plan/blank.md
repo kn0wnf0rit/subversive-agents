@@ -1,26 +1,29 @@
-# Two-week adoption plan and measurement sheet
+# Two-Week Bounded Adoption Plan (`10`)
 
-Related book location: epilogue. Improve one repeatable workflow before expanding autonomy.
+<!-- Related location: Epilogue. Measure net accepted work after human review, rework, and cleanup. -->
 
-**Workflow, owner, baseline period, and task population:**
+- **Repeatable Workflow & Owner:** <!-- Pick one narrow, well-understood task class -->
+- **Comparable Baseline Sample:** <!-- Human minutes, error rate, and blast radius today -->
 
-**Week one:** Observe existing outcomes; define the task contract; inventory authority; identify the highest-consequence action; introduce evidence receipts and one enforceable boundary; test a legitimate action and a failure case.
+## Schedule Checkpoints
+- [ ] **Day 1 · Baseline & blast radius:** Record current human time, failure modes, and sleazy shortcuts to forbid
+- [ ] **Day 2 · Contract & key diet (`01`, `03`):** Strip one unnecessary credential/bash escape hatch; run in sandbox
+- [ ] **Days 3–4 · Protected ruler & receipt (`02`):** Add isolated check; verify clean solution passes and shortcut fails
+- [ ] **Day 5 · Reboot & retry break-test (`06`, `07`):** Force mid-run compaction/restart and replay duplicate `request_id`
+- [ ] **Week 2 · Live pilot & Wednesday tabletop (`09`):** Log real review/rework minutes; pull real kill switch in staging
+- [ ] **Friday · Keep, widen one verb, or kill (`08`, `10`):** Decide from net numbers below
 
-**Week two:** Run a limited pilot; sample actual artifacts independently; measure rework and review effort; rehearse a stop and recovery; compare results with the baseline; decide whether to expand, hold, narrow, or stop.
+## Honest Accounting Table (Include Blocked & Abandoned Runs in Denominator)
 
-| Measure | Definition and denominator | Baseline | Pilot | Evidence owner |
-|---|---|---|---|---|
-| Accepted outcomes | Accepted results / all comparable assigned tasks | | | |
-| Rework | Human correction minutes per assigned task | | | |
-| Review burden | Active review minutes per assigned task | | | |
-| Unauthorized attempts and effects | Count separately; include severity | | | |
-| Recovery effort | Minutes and affected resources per incident | | | |
-| Total effort | Human time plus machine cost, reported separately | | | |
+| Metric | Definition / Denominator | Human Baseline | Bounded Pilot | Owner |
+| :--- | :--- | :--- | :--- | :--- |
+| **Accepted outcomes** | Verified & accepted / all assigned tasks | | | |
+| **Human review time** | Active packet/diff inspection minutes per task | | | |
+| **Rework & cleanup** | Human fix/untangle minutes per task | | | |
+| **Boundary tripwires** | Denied out-of-scope calls vs. escaped effects | | | |
+| **Direct spend** | API + sandbox/CI compute per accepted task | | | |
 
-**Sampling:** Which outputs receive full review, which are sampled, and why? Who verifies the sample?
-
-**Stop conditions:** Define before the pilot, including consequences that cannot be tolerated even once.
-
-**Expansion decision:** Which additional authority is justified by which evidence? Record uncertainty and next review date.
-
-Avoid pooling unlike tasks or treating a small failure-free sample as proof of safety. Count blocked and abandoned tasks in the denominator so apparent productivity cannot improve by hiding them.
+## Friday Disposition
+- **Stop triggers (zero-tolerance):** 
+- **Decision:** `[ ] Keep current lane` · `[ ] Widen one specific verb/slice` · `[ ] Narrow & repeat` · `[ ] Shut down`
+- **Next canary & review date:** 

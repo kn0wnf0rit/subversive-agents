@@ -19,4 +19,4 @@ Related chapter: 8, “We’ve Contained the Incident to Everything.” Fictiona
 
 **Restore one breaker at a time:** Priya hardens the release receiver to require an live `decision_store` grant (`DEPLOY-r17`) bound to `artifact_sha256` and `environment`, runs five negative staging checks (`403 Denied` on missing, revoked, wrong-environment, or modified-digest approvals, plus idempotent deduplication under kill-switch interruption), and re-enables capabilities in stages: read-only triage first, `dev/r17` patch prep second.
 
-**Local replay:** Run `python examples/run.py injection` and `python examples/run.py restart` (`python -m unittest discover -s examples/tests -v`) to verify that denied calls leave simulated external state untouched while idempotent retries never double-fire.
+**Local replay (`Queued incident`):** Run `python examples/run.py incident` (plus `injection` and `restart`, or `python -m unittest discover -s examples/tests -v`) to watch an in-memory SQLite queue and deployment receiver step through `REL-8841`'s pre-revocation hazard, consumer pause, SHA-256 forensic snapshot, receiver reconciliation, and five negative staging breaker checks.

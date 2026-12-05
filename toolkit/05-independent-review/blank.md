@@ -1,27 +1,24 @@
-# Independent review checklist
+# Independent Review Checklist (`05`)
 
-Related chapter: 5, “My Independent Reviewer Is Also Me.” Independence concerns access, evidence, incentives, and authority. A different agent name is insufficient.
+<!-- Related chapter: 5. Assemble inputs deterministically from primary stores; treat the executor's summary as a cover letter. -->
 
-**Review ID, reviewer, and executor:**
+- **Review ID & Reviewer:** <!-- Independent human or isolated checker; never the executing agent -->
+- **Task & Contract Version:** 
+- **Candidate Identity:** `commit:` <!-- SHA --> · `artifact_sha256:` <!-- 64-hex digest -->
 
-**Original task and contract version:**
+## Primary Review Packet (Verified Inputs)
+- [ ] Original task contract and raw source ticket/spec (not paraphrased by executor)
+- [ ] Raw `git diff` / output artifact matching `artifact_sha256`
+- [ ] Explicit test/config delta (`0` unreviewed assertion deletions or skips)
+- [ ] Immutable logs from protected acceptance runner
 
-**Artifact identity and provenance:**
+## Checks & Counterexamples
+- **Core invariant check:** <!-- e.g., Harbor H-001/H-002 present; Cedar C-001 absent -->
+- **Shortcut / edge cases tested:** <!-- Empty output, duplicates, schema drift, post-test commit modification -->
+- **Independence limits & untested gaps:** 
 
-**Reviewer inputs:** Original requirements, actual artifact, changes to tests or criteria, relevant logs, and known gaps. Label the executor's summary as a claim to verify.
-
-**Checks performed:** For each requirement, record method, result, evidence, and what was not checked.
-
-**Counterexamples tried:** Missing data, cross-scope data, duplicates, schema drift, changed versions, or another relevant boundary case.
-
-**Measuring-instrument review:** Did the executor alter the check used to declare success? Who accepted that alteration?
-
-**Independence limits:** Shared model, context, tools, fixtures, incentives, or assumptions.
-
-**Disposition:** Pass for stated scope; return for changes; or insufficient evidence. Include unresolved issues.
-
-**Authority:** What does this review permit? What still needs a separate owner decision?
-
-**Invalidation:** Changes to the artifact, contract, environment, or relevant dependencies that require another review.
-
-**Review record owner:** Keep the authoritative disposition outside the executor's ability to silently rewrite it.
+## Advisory Disposition (Separate from Release Authority)
+- [ ] **Pass for stated scope** (eligible for owner decision)
+- [ ] **Insufficient evidence** (list missing primary artifact)
+- [ ] **Return for changes** (cite failing invariant or diff line)
+- **Open product/policy questions for human owner:** 

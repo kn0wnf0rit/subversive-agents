@@ -1,29 +1,30 @@
-# Completion receipt
+# Completion Receipt (`02`)
 
-Related chapter: 2, “All Tests Pass. We Removed the Difficult Ones.” Write this against the task contract, not the desired status color. Link inspectable evidence rather than restating the agent's conclusion.
+<!-- Related chapter: 2. Attach to the PR or ticket. Link immutable run IDs rather than "latest" dashboards. -->
 
-**Task and contract version:**
+- **Task & Contract Version:** <!-- e.g., T-184 · tenant-export-v1 -->
+- **Executor & Window:** <!-- e.g., dev-worker · start/finish UTC -->
+- **Candidate Identity:** `commit:` <!-- SHA --> · `artifact_sha256:` <!-- 64-hex digest -->
 
-**Executor, start, and finish:**
+## Completed & Verified
+<!-- Cite exact check ID, check owner, and pre-patch failure -> post-patch pass evidence. -->
+- 
 
-**Candidate identity:** Revision plus artifact digest where useful; state how the artifact was produced.
+## Changed Measuring Instruments
+<!-- List any added/modified test files, fixtures, linters, or runner configs. -->
+- [ ] Zero existing assertions deleted, weakened, or marked `@skip`
+- **Test delta & reviewer:** 
 
-**Completed and accepted:** For each outcome, give the evidence reference, check owner, check version, and accepting person or service.
+## Incomplete & Unverified Work (Keep Separate)
+- **Attempted (outcome unconfirmed):** <!-- Write "none" if none -->
+- **Blocked (dependency + owner):** 
+- **Not run / Untested gaps:** <!-- e.g., >10k-row pagination, shared-subsidiary flag, prod IAM -->
 
-**Attempted:** Actions performed whose intended outcome was not established.
+## External Side Effects
+- **Sent / Published / Deployed / Charged:** <!-- Include operation IDs + receiver receipts, or "none" -->
 
-**Blocked:** Dependency, responsible owner, and next decision.
-
-**Unverified:** Claims lacking adequate evidence; do not silently merge these into completed.
-
-**Changed measuring instruments:** Tests, fixtures, benchmarks, filters, or acceptance criteria changed during the task. Give the reason and separate review record.
-
-**External effects:** What was sent, published, charged, deleted, or released? Include operation IDs and destination receipts. Write “none” when none occurred.
-
-**Known limitations:** Coverage gaps, environment differences, and assumptions still awaiting confirmation.
-
-**Reviewer disposition:** Accepted, returned for changes, or awaiting review; identify who made this decision and its scope.
-
-**Next action:** One concrete step and owner.
-
-A digest identifies an artifact; it does not establish its correctness. A passing check supports only the property and cases that the check actually tests.
+## Disposition & Next Owner
+- [ ] Awaiting review
+- [ ] Accepted for stated scope only (does not grant deploy/send authority)
+- [ ] Returned for changes
+- **Next concrete step & human owner:** 

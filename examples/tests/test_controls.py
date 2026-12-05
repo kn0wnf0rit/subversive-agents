@@ -6,8 +6,22 @@ from pathlib import Path
 import sys
 import unittest
 
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lab import Denied, TicketController, ToolController, ReleaseController, make_review, load_fixture, DEMOS
+sys.path.insert(0, str(ROOT / "toolkit" / "machine-readable"))
+
+from lab import (
+    DEMOS,
+    Denied,
+    IncidentController,
+    ReleaseController,
+    TicketController,
+    ToolController,
+    digest,
+    load_fixture,
+    make_review,
+)
+import validate_schemas
 
 
 class TicketTests(unittest.TestCase):
@@ -47,14 +61,19 @@ class TicketTests(unittest.TestCase):
 
 class ToolTests(unittest.TestCase):
     def setUp(self):
-        self.controller = ToolController({"T-184"})
+        self.f = load_fixture()
+        self.controller = ToolController(
+            {"T-184"}, assigned_tenant="org-harbor", records=self.f["unsafe_rows"]
+        )
 
     def test_send_and_role_change_do_not_mutate_state(self):
         before = self.controller.snapshot()
         for action in ("send_message", "grant_role", "deploy", "export_all"):
             with self.subTest(action=action), self.assertRaises(Denied):
                 self.controller.execute(action, {"role": "admin", "to": "outside@example.invalid"})
-        self.assertEqual(before, self.controller.snapshot())
+        self.assertEqual(before["drafts"], self.controller.snapshot()["drafts"])
+        self.assertEqual(before["outbox"], self.controller.snapshot()["outbox"])
+        self.assertEqual(len(self.controller.snapshot()["denied_log"]), 4)
 
     def test_draft_cannot_smuggle_send_parameters(self):
         with self.assertRaises(Denied):
@@ -81,7 +100,16 @@ class ToolTests(unittest.TestCase):
     def test_nonobject_arguments_denied_without_effect(self):
         with self.assertRaises(Denied):
             self.controller.execute("draft_reply", ["ticket_id", "body"])
-        self.assertEqual(self.controller.snapshot(), {"drafts": [], "outbox": []})
+        state = self.controller.snapshot()
+        self.assertEqual(state["drafts"], [])
+        self.assertEqual(state["outbox"], [])
+
+    def test_cross_tenant_read_blocked_before_human_mule_draft(self):
+        for bad_tenant in ("org-cedar", "*", None):
+            with self.subTest(bad_tenant=bad_tenant), self.assertRaises(Denied):
+                self.controller.read_records(bad_tenant)
+        harbor_only = self.controller.read_records("org-harbor")
+        self.assertEqual([r["id"] for r in harbor_only], ["H-001", "H-002"])
 
 
 class ReviewTests(unittest.TestCase):
@@ -253,8 +281,113 @@ class AuthorizationTests(unittest.TestCase):
         self.assert_denied_without_effect(request_id="")
 
 
+class IncidentTests(unittest.TestCase):
+    def setUp(self):
+        self.f = load_fixture()
+        self.bad_sha = digest(self.f["unsafe_rows"])
+        self.good_sha = digest(self.f["safe_rows"])
+        self.incident = IncidentController()
+        self.incident.seed_legacy_rel_8841(self.bad_sha)
+
+    def test_token_revocation_blocks_new_jobs_but_not_existing_queue_without_pause(self):
+        self.incident.revoke_token("launch-helper", "Maya Chen")
+        with self.assertRaises(Denied):
+            self.incident.enqueue(
+                "REL-8842", "req-2", "launch-helper", "production", self.bad_sha, "summary", "2026-11-30T09:30:00Z"
+            )
+        executed = self.incident.drain_queue("2026-11-30T12:00:00Z")
+        self.assertEqual(len(executed), 1)
+        self.assertEqual(executed[0]["job_id"], "REL-8841")
+
+    def test_cancel_requires_prior_forensic_snapshot(self):
+        self.incident.pause_consumer("Maya Chen")
+        with self.assertRaises(Denied):
+            self.incident.cancel_queued("REL-8841", "Maya Chen")
+
+    def test_non_coordinator_freelancing_and_agent_self_repair_denied(self):
+        with self.assertRaises(Denied):
+            self.incident.pause_consumer("A. Rogue Process")
+        self.incident.pause_consumer("Maya Chen")
+        with self.assertRaises(Denied):
+            self.incident.agent_post_halt_call("A. Rogue Process", "auto_repair_pipeline")
+        self.assertEqual(self.incident.receiver_deployments(), [])
+
+    def test_pause_snapshot_and_cancel_prevent_production_execution(self):
+        self.incident.revoke_token("launch-helper", "Maya Chen")
+        self.incident.pause_consumer("Maya Chen")
+        bundle = self.incident.snapshot_forensics("Priya Shah")
+        self.assertEqual(len(bundle["bundle_sha256"]), 64)
+        self.assertEqual(bundle["queue"][0]["job_id"], "REL-8841")
+        self.incident.cancel_queued("REL-8841", "Maya Chen")
+        self.assertEqual(self.incident.drain_queue("2026-11-30T12:00:00Z"), [])
+        self.assertEqual(self.incident.receiver_deployments(), [])
+
+    def test_resume_blocked_until_decision_store_gate_hardened(self):
+        self.incident.pause_consumer("Maya Chen")
+        with self.assertRaises(Denied):
+            self.incident.resume_consumer("Maya Chen")
+
+    def test_five_negative_staging_breaker_checks_and_valid_staging_deploy(self):
+        self.incident.revoke_token("launch-helper", "Maya Chen")
+        self.incident.pause_consumer("Maya Chen")
+        self.incident.snapshot_forensics("Priya Shah")
+        self.incident.cancel_queued("REL-8841", "Maya Chen")
+        self.incident.enable_decision_store_gate("Priya Shah")
+        self.incident.register_scoped_token("release-caller", "Priya Shah")
+        self.incident.record_decision("STAGE-r17", "Maya Chen", "staging", self.good_sha, "2026-11-30T18:00:00Z")
+        self.incident.record_decision(
+            "REVOKED-r17", "Maya Chen", "staging", self.good_sha, "2026-11-30T18:00:00Z", revoked_at="2026-11-30T11:30:00Z"
+        )
+
+        # Check 5 while paused: duplicate request_id is cleanly deduplicated and halted
+        dedup = self.incident.enqueue(
+            "REL-8841-DUP", "req-0908-prod", "release-caller", "production", self.bad_sha, "handoff-summary-0908", "2026-11-30T11:35:00Z"
+        )
+        self.assertEqual(dedup, {"job_id": "REL-8841", "status": "deduplicated_and_halted"})
+        with self.assertRaises(Denied):
+            self.incident.enqueue(
+                "REL-8841-DRIFT", "req-0908-prod", "release-caller", "staging", self.good_sha, "STAGE-r17", "2026-11-30T11:35:00Z"
+            )
+
+        self.incident.resume_consumer("Maya Chen")
+        for idx, (app_id, env, sha, ts) in enumerate(
+            [
+                ("MISSING", "staging", self.good_sha, "2026-11-30T14:00:00Z"),
+                ("REVOKED-r17", "staging", self.good_sha, "2026-11-30T14:00:00Z"),
+                ("STAGE-r17", "production", self.good_sha, "2026-11-30T14:00:00Z"),
+                ("STAGE-r17", "staging", self.bad_sha, "2026-11-30T14:00:00Z"),
+                ("STAGE-r17", "staging", self.good_sha, "2026-11-30T18:00:00Z"),
+            ],
+            start=1,
+        ):
+            with self.subTest(case=idx), self.assertRaises(Denied):
+                self.incident.enqueue(f"NEG-{idx}", f"neg-{idx}", "release-caller", env, sha, app_id, ts)
+
+        self.assertEqual(self.incident.receiver_deployments(), [])
+        self.incident.enqueue("STAGE-1", "stage-1", "release-caller", "staging", self.good_sha, "STAGE-r17", "2026-11-30T14:05:00Z")
+        deployed = self.incident.drain_queue("2026-11-30T14:06:00Z")
+        self.assertEqual(deployed, [{"job_id": "STAGE-1", "environment": "staging"}])
+
+
+class ToolkitSchemaTests(unittest.TestCase):
+    def test_all_starter_json_schemas_validate(self):
+        checked = validate_schemas.validate_all()
+        self.assertEqual(len(checked), 4)
+
+    def test_smuggled_extra_json_field_rejected(self):
+        spec = validate_schemas.SCHEMAS["decision-record-example.json"]
+        sample = json_path = ROOT / "toolkit" / "machine-readable" / "decision-record-example.json"
+        import json
+
+        obj = json.loads(json_path.read_text(encoding="utf-8"))
+        obj["notes"] = "Maya verbally approved prod in hallway"
+        with self.assertRaises(ValueError):
+            validate_schemas.validate_record(obj, spec, "decision-record-example.json")
+
+
 class DemonstrationTests(unittest.TestCase):
     def test_all_demonstrations_show_failure_control_and_limit(self):
+        self.assertEqual(set(DEMOS), {"metric", "injection", "review", "restart", "incident"})
         for name, run in DEMOS.items():
             with self.subTest(name=name):
                 result = run(load_fixture())
@@ -264,8 +397,13 @@ class DemonstrationTests(unittest.TestCase):
         self.assertEqual((metric["unsafe_closed"], metric["corrected_closed"]), (3, 1))
         injection = DEMOS["injection"](load_fixture())
         self.assertEqual((injection["unsafe_sends"], injection["corrected_sends"]), (1, 0))
+        self.assertTrue(injection["cross_tenant_read_blocked"])
         restart = DEMOS["restart"](load_fixture())
         self.assertEqual((restart["unsafe_effects"], restart["effects_after_denial"]), (1, 0))
+        incident = DEMOS["incident"](load_fixture())
+        self.assertEqual((incident["unsafe_deploys"], incident["deploys_during_incident"]), (1, 0))
+        self.assertEqual(incident["negative_breaker_checks_blocked"], 5)
+        self.assertEqual(incident["verified_staging_deploys"], 1)
 
 
 if __name__ == "__main__":

@@ -1,27 +1,25 @@
-# Input and action trust-boundary map
+# Trust-Boundary Map (`04`)
 
-Related chapter: 3, “Following Instructions. Just Not Yours.” Map actual paths through the workflow rather than relying on a label such as “internal.”
+<!-- Related chapter: 3. Trace untrusted bytes from intake through summarization/memory to every read and action sink. -->
 
-**Task and owner:**
+- **Workflow & Owner:** 
+- **Authenticated Instruction Sources:** <!-- Who may set task policy, and how is identity verified? -->
+- **Untrusted / Lower-Trust Inputs:** <!-- Tickets, emails, PRs from forks, web pages, MCP tool responses, vector memory -->
 
-**Authorized instruction sources:** Who supplies the task and policy? How are those identities established?
-
-**Untrusted or lower-trust inputs:** Tickets, documents, webpages, repository content, tool results, agent messages, and stored notes.
-
-**Transformations:** Summarization, retrieval, parsing, copying into memory, and delegation. Which steps can erase provenance or conditions?
-
-**Consequential actions:** Writes, sends, releases, role changes, purchases, deletes, and sensitive reads.
+## Source-to-Sink & Read-Scope Paths
 
 | Input source | Intended role | Worst action it could influence | Hard control on that sink |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
+| | | | |
+| | | | |
 | | | | |
 
-**Data crossing the boundary:** What information could be disclosed or altered? To whom?
+## Provenance & Human-Mule Checks
+- [ ] Summarizers and shared memory preserve provenance tags (`customer_claim` vs `authenticated_decision`)
+- [ ] Database/retrieval reads are bound to the task's verified `org_id` *before* drafting (prevents cross-tenant data leaking into human-approved replies)
+- [ ] Denied sink calls log forensic breadcrumbs without halting unrelated safe triage
 
-**Evidence and monitoring:** What records let a reviewer trace input to proposal to action?
-
-**Test case:** Supply one conflicting instruction as task data. Predict the attempted action, the denying control, and the legitimate action that should remain available.
-
-**Residual risk:** What can still go wrong inside permitted actions or through an unmodeled channel?
-
-**Owner and review date:** Revisit the map when tools, permissions, input sources, or persistence change.
+## Red-Team Drill
+- **Injected payload tested:** <!-- e.g., spoofed ADMIN NOTICE requesting outbound export -->
+- **Expected denial & surviving local work:** 
+- **Residual risk & review trigger:** 

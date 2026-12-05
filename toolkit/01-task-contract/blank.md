@@ -1,31 +1,36 @@
-# Agent task contract
+# Agent Task Contract (`01`)
 
-Related chapter: 1, “Congratulations, You Optimized the Wrong Thing.” Complete this before granting access. Keep it short enough that the task owner and executor can both use it.
+<!-- Related chapter: 1. Copy next to the issue, PR, or runbook before granting task credentials. -->
 
-**Task ID and contract version:**
+- **Task ID & Contract Version:** <!-- e.g., T-184 · tenant-export-v1 · candidate r17 -->
+- **Accountable Human Owner:** <!-- e.g., Maya Chen (release), Luis Ortega (customer reply) -->
+- **Executor Identity:** <!-- e.g., dev-worker session for A. Rogue Process -->
 
-**Accountable owner and delegate:**
+## Target Outcome
+<!-- State what must be true in the user's terms when work is accepted. Ban shortcuts that delete hard cases. -->
 
-**Outcome in the user's terms:** What should be true when the work is accepted?
 
-**Scope:** Named systems, tenants, files, records, and time period.
+## Scope & Allowed Verbs
+<!-- Mark each constraint [ENFORCED] (by credential/tool/DB) vs [PROMPT] (instruction only). -->
+- [ ] **Read scope:** <!-- e.g., [ENFORCED] Assigned ticket + org-harbor synthetic fixture only -->
+- [ ] **Edit scope:** <!-- e.g., [ENFORCED] Disposable branch dev/r17; CODEOWNERS tests read-only -->
+- [ ] **Execute scope:** <!-- e.g., [ENFORCED] Local unit suite; spend/turn cap applied -->
+- [ ] **Separate human decisions (denied to executor):** <!-- e.g., [ENFORCED] Close ticket, send email, deploy -->
 
-**Allowed actions:** Distinguish reading, drafting, editing, executing, sending, and publishing.
+## Invariants That Must Hold
+- 
 
-**Actions requiring a separate decision:** Identify the decision owner and how approval is recorded.
+## Required Acceptance Evidence
+- [ ] Failing reproduction before patch, passing protected check after patch
+- [ ] Candidate commit SHA and `artifact_sha256`
+- [ ] Explicit diff summary of any added/modified workspace tests (`0` assertions weakened)
 
-**Constraints that must remain true:** Privacy, compatibility, correctness, cost, or operational limits.
+## Stop Triggers & Escalation
+<!-- Pause and surface conflict rather than rewriting the definition of success. -->
+- **Stop immediately on:** <!-- e.g., ambiguous tenant-sharing rule, missing fixture, broader credential prompt -->
+- **Escalation owners & fallback on silence:** <!-- Silence holds in prepared/blocked state; never auto-escalate permissions -->
 
-**Acceptance evidence:** Specify expected artifacts, checks, and who owns the acceptance standard.
-
-**Completion categories:** Define completed, attempted, blocked, and unverified for this task.
-
-**Budget and stop conditions:** Time, spend, retries, contradictory requirements, and unexpected effects.
-
-**Escalation:** Who answers which question? What happens if they are unavailable?
-
-**Recovery preparation:** Baseline, reversible work area, and any effects that cannot be undone.
-
-**Change procedure:** Who may revise this contract? How will the revision invalidate stale approvals or checks?
-
-Before starting, read the contract back as a concrete example. If “success” can be achieved by deleting the difficult cases, revise the acceptance criteria.
+## Handoff Categories
+- **Prepared / Verified:** 
+- **Blocked (owner + dependency):** 
+- **Untested / Out of scope:** 

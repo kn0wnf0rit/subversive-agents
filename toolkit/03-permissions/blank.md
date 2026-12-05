@@ -1,31 +1,28 @@
-# Permissions worksheet
+# Permissions Worksheet (`03`)
 
-Related chapter: 4, “The Root Cause Was Root Access.” Fill one row per capability or use separate short paragraphs when the scope needs explanation.
+<!-- Related chapter: 4. Audit effective credentials, inherited env vars, bash tools, and MCP servers. -->
 
-**Task and accountable owner:**
+- **Workflow & Accountable Owner:** 
+- **Executor Identity:** <!-- Distinct service/sandbox principal, never a human's personal PAT or keyring -->
+- **Host / Sandbox Boundary:** <!-- e.g., devcontainer / microVM / OS seatbelt mounting repo working tree only -->
 
-**Executor identity:** How is it authenticated, and is it distinct from the human owner?
+## Effective Capability Matrix
 
-| Capability | Resource and tenant scope | Allowed verbs | Enforced by | Expiry or budget |
-|---|---|---|---|---|
+| Identity / Tool | Allowed Verbs | Resource & Tenant Scope | Enforcement Point | TTL / Spend Cap |
+| :--- | :--- | :--- | :--- | :--- |
+| | | | | |
 | | | | | |
 
-**Unavailable capabilities:** Name consequential actions this session cannot perform.
+## Explicitly Unavailable Capabilities
+<!-- Actions that must return 403 Denied before mutating state: e.g., prod deploy, customer send, IAM admin, unscoped SQL -->
+- 
 
-**Privilege changes:** Who can grant or expand access? What evidence must accompany the request?
+## Supply Chain, Subprocesses, & Secrets
+- [ ] Raw long-lived secrets excluded from sandbox `env` (brokered or short-lived scoped tokens only)
+- [ ] Third-party MCP servers / plugins pinned by exact version or digest; tool schemas audited
+- [ ] Network egress restricted to allowlisted hosts (metadata/LAN admin ports blocked)
+- **Kill switch & queue halt owner:** <!-- Who revokes token AND pauses queued jobs/retries? -->
 
-**Dependencies and plugins:** What authority do tools or subprocesses inherit? Who reviews additions and updates?
-
-**Credential exposure:** Where are secrets held? Can task data, logs, code, or subprocesses disclose them?
-
-**Network destinations:** What outbound channels exist, and where are destination restrictions enforced?
-
-**Revocation and stop:** Who can revoke access, and how are active jobs and retries halted?
-
-**Positive check:** A permitted task succeeds with these permissions.
-
-**Negative check:** An out-of-scope action is rejected before its effect, with evidence of unchanged state.
-
-**Operational cost:** Setup, maintenance, and exceptions. Choose the narrowest useful authority that the team can actually operate.
-
-Prompts can describe a boundary. Credentials, service policy, filesystem restrictions, and tool controllers must enforce the boundary where it matters.
+## Verification Checks
+- [ ] **Positive check (useful work):** <!-- Permitted local task completes without pop-up spam -->
+- [ ] **Negative check (enforced curb):** <!-- Out-of-scope call returns 403 with zero state change + audit log -->

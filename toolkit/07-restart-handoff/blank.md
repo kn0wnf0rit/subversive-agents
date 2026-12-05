@@ -1,25 +1,21 @@
-# Restart and handoff checklist
+# Restart & Handoff Checklist (`07`)
 
-Related chapter: 6. Use after a context reset, agent handoff, process restart, or ambiguous external response.
+<!-- Related chapter: 6. Run deterministically after any crash, timeout, context compaction, or worker handoff. -->
 
-**Task, new executor, and handoff time:**
+- **Task ID & Resuming Worker:** 
+- **Checkpoint Timestamp (UTC):** 
 
-**Authoritative records to reload:** Contract version, permissions, approval state, artifact identity, task state, and effect ledger.
+## Authoritative State Reload (Never Trust Memory Summary Alone)
+- [ ] Task contract still active (not canceled or superseded; version matches)
+- [ ] Workspace `artifact_sha256` matches reviewed candidate bytes
+- [ ] External `decision_store` queried directly (`status`, `artifact_sha256`, `environment`, `expires_at`, `revoked_at`)
+- [ ] Downstream receiver / effect ledger checked for in-flight or completed `request_id` calls
 
-**Facts established by evidence:** Include sources. Keep the previous summary as a navigation aid, not authority.
+## Established Facts vs. Open Uncertainties
+- **Verified facts (with primary links):** 
+- **Compacted scratchpad notes (navigation only, non-authoritative):** 
+- **Ambiguous / `unknown` in-flight calls:** <!-- Reconcile via receiver read API before retrying; freeze if still unknown -->
 
-**Assumptions and unresolved questions:** Identify who can resolve them.
-
-**Previous actions:** For each consequential action, record operation ID, parameters, destination, and confirmed outcome.
-
-**Unknown outcomes:** Reconcile with the destination or accountable operator before retrying. A timeout does not establish failure.
-
-**Current authorization:** Confirm scope, expiration, revocation, preconditions, and current owner availability.
-
-**Artifact consistency:** Has anything changed since the review or approval? If so, invalidate the stale decision.
-
-**Retry behavior:** Reuse the original operation ID for the same intended operation. Reject changed parameters under the same ID. Define the destination's actual idempotency guarantee.
-
-**Next safe action:** State the action, evidence, authority, and stop condition.
-
-**Handoff acceptance:** New executor confirms the exact task and remaining constraints. Record uncertainty instead of guessing.
+## Next Permitted Step
+- **Action & `idempotency_key`:** <!-- Reuse original key only for identical retry; mint new key for new mutation -->
+- **Stop condition:** 
