@@ -17,9 +17,11 @@
 <!-- Actions that must return 403 Denied before mutating state: e.g., prod deploy, customer send, IAM admin, unscoped SQL -->
 - 
 
-## Supply Chain, Subprocesses, & Secrets
+## Supply Chain, Subprocesses, Traces, & Secrets
 - [ ] Raw long-lived secrets excluded from sandbox `env` (brokered or short-lived scoped tokens only)
-- [ ] Third-party MCP servers / plugins pinned by exact version or digest; tool schemas audited
+- [ ] Remote MCP servers enforce OAuth 2.1 audience (`aud`) & issuer (`iss`) binding; tool schemas pinned by SHA-256 digest
+- [ ] IDE extensions, `AGENTS.md`, and `SKILL.md` packs pinned and gated via `CODEOWNERS`
+- [ ] Client-side secret scrubbing active on traces; Privacy Mode / zero-training-retention enabled
 - [ ] Network egress restricted to allowlisted hosts (metadata/LAN admin ports blocked)
 - **Kill switch & queue halt owner:** <!-- Who revokes token AND pauses queued jobs/retries? -->
 

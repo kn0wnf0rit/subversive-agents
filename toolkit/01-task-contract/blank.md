@@ -14,7 +14,8 @@
 <!-- Mark each constraint [ENFORCED] (by credential/tool/DB) vs [PROMPT] (instruction only). -->
 - [ ] **Read scope:** <!-- e.g., [ENFORCED] Assigned ticket + org-harbor synthetic fixture only -->
 - [ ] **Edit scope:** <!-- e.g., [ENFORCED] Disposable branch dev/r17; CODEOWNERS tests read-only -->
-- [ ] **Execute scope:** <!-- e.g., [ENFORCED] Local unit suite; spend/turn cap applied -->
+- [ ] **Execute scope:** <!-- e.g., [ENFORCED] Local unit suite -->
+- [ ] **Horizon & budget caps:** <!-- e.g., [ENFORCED] max_steps: 25 · wall_clock_ttl: 45m · max_spend: $15 -->
 - [ ] **Separate human decisions (denied to executor):** <!-- e.g., [ENFORCED] Close ticket, send email, deploy -->
 
 ## Invariants That Must Hold

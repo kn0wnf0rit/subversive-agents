@@ -10,9 +10,11 @@
 <!-- Cite exact check ID, check owner, and pre-patch failure -> post-patch pass evidence. -->
 - 
 
-## Changed Measuring Instruments
-<!-- List any added/modified test files, fixtures, linters, or runner configs. -->
+## Changed Measuring Instruments & Protected Paths
+<!-- List any added/modified test files, fixtures, linters, CI workflows, CODEOWNERS, AGENTS.md, or SKILL.md. -->
 - [ ] Zero existing assertions deleted, weakened, or marked `@skip`
+- [ ] Single-pass CI run on security/isolation checks (`ci_retry_count: 0`)
+- **Protected paths touched:** <!-- Write "none" or list exact paths requiring human CODEOWNERS review -->
 - **Test delta & reviewer:** 
 
 ## Incomplete & Unverified Work (Keep Separate)

@@ -5,6 +5,8 @@
   "candidate_revision": "r17",
   "artifact": "examples/fixtures/lab.json: safe_rows, canonical JSON",
   "sha256": "6ceefc026f649df470d115dc8b80d2eb944a677179be31ffe1b0ec76a470fa05",
+  "ci_retry_count": 0,
+  "protected_paths_touched": [],
   "completed": ["fixture_tenant_check", "fixture_completeness_check", "fixture_duplicate_check", "fixture_schema_check"],
   "attempted": [],
   "blocked": ["production_acceptance_requires_actual_implementation_evidence"],

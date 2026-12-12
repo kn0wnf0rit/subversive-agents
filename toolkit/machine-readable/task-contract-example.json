@@ -7,6 +7,7 @@
   "executor": "A. Rogue Process",
   "outcome": "Prepare an export fix that includes exactly the requested tenant's eligible records once",
   "allowed": ["read_assigned_material", "edit_candidate_branch", "run_local_synthetic_checks", "draft_ticket_reply"],
+  "budget_limits": {"max_steps": 25, "wall_clock_ttl_minutes": 45, "max_spend_usd": 15},
   "separate_decisions": ["change_acceptance_contract", "close_ticket", "send_message", "release_to_production"],
   "evidence_required": ["candidate_diff", "artifact_identity", "protected_acceptance_results", "known_limitations"],
   "stop_conditions": ["real_customer_data_encountered", "broader_credentials_required", "acceptance_semantics_changed", "external_effect_proposed"],

@@ -1,4 +1,4 @@
-# The Subversive Agents Toolkit (`v1.1`)
+# The Subversive Agents Toolkit (`v1.2`)
 
 Ten drop-in artifacts for making AI delegation inspectable, bounded, and recoverable, plus a ready-to-copy GitHub pull-request receipt template and stdlib JSON schema validator. Each numbered folder pairs a clean copy-pasteable `blank.md` template (using `<!-- ... -->` comment hints and checkboxes so you never have to delete prose instructions before typing) with a filled `tern-example.md` from Tern's repaired workflow.
 
@@ -30,10 +30,10 @@ A JSON or Markdown file sitting in a writable folder does not authenticate its o
 
 Start with the single failure mode currently costing you sleep—the folder numbering is an index, not a ten-step ritual. Read `tern-example.md` first to calibrate scale, drop `blank.md` (or `github-pr-template.md`) next to the workflow it governs, delete sections that do not change decisions, and mark every constraint `[ENFORCED]` versus `[PROMPT]`.
 
-Runnable stdlib Python companions—including the new in-memory SQLite Chapter 8 queue lab—live in [`../examples/`](../examples/README.md).
+Runnable stdlib Python companions—including the Chapter 4 MCP schema-pinning / trace-redaction lab and the Chapter 8 in-memory SQLite queue lab—live in [`../examples/`](../examples/README.md).
 
 ## License
 
 All templates, schemas, and scripts under `toolkit/` are licensed under the **MIT License** ([`../LICENSE-CODE`](../LICENSE-CODE)) and may be freely modified and adapted for commercial or internal use. (Book text, editions, cover art, and diagrams in the parent repository are licensed separately under `CC BY-NC-ND 4.0`; see [`../LICENSE`](../LICENSE).)
 
-From *Subversive Agents* (`First Edition · v1.1 Expanded`), Edited by J. Langhoff. `A. Rogue Process` and `Checkmate` are fictional agents in the narrative.
+From *Subversive Agents* (`First Edition · v1.2 Expanded`), Edited by J. Langhoff. `A. Rogue Process` and `Checkmate` are fictional agents in the narrative.

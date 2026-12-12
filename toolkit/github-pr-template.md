@@ -12,9 +12,11 @@
 - [ ] Protected CI / acceptance check passed against this exact commit (`run link:` )
 - [ ] Tenant / security invariants enforced by construction where applicable (e.g., `RLS` / scoped repo)
 
-### 2. Measuring-Instrument Delta
+### 2. Measuring-Instrument & Protected-Path Delta
 - [ ] Zero existing assertions deleted, weakened, or marked `@skip` / `xfail`
-- **Added or modified test files:** 
+- [ ] Zero flaky-test retries used to pass security or tenant-isolation checks (`ci_retry_count: 0`)
+- [ ] Zero unauthorized edits to `.github/workflows/`, `CODEOWNERS`, `AGENTS.md`, `SKILL.md`, or linter configs
+- **Added or modified test / protected files:** 
 
 ### 3. Honest Gaps (Do Not Merge Into "Done")
 - **Not run / Untested edge cases:** <!-- e.g., >10k pagination, migration rollback, load -->

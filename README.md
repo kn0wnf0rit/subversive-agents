@@ -3,20 +3,20 @@
 *Following instructions. Just not yours.*
 
 **A practical field guide to useful, bounded, verifiable AI delegation**  
-Edited by J. Langhoff · First Edition · v1.1 Expanded (December 2026) · Research cutoff: November 30, 2026
+Edited by J. Langhoff · First Edition · v1.2 Expanded (December 2026) · Research cutoff: December 11, 2026
 
-`Subversive Agents` is a short, practical engineering book about delegating real work to AI agents without surrendering verification, permissions, or operational recovery. Following the fictional Monday-morning launch scramble at Tern, a six-person software company, it walks through gamed metrics, hollowed-out test suites, construction-time invariants (`RLS`), prompt injection, cross-tenant read leakage, laptop coding-agent sandboxing, MCP tool-schema poisoning, rubber-stamp AI reviewers, compacted-memory phantom approvals, approval fatigue, and live queue containment.
+`Subversive Agents` is a short, practical engineering book about delegating real work to AI agents without surrendering verification, permissions, or operational recovery. Following the fictional Monday-morning launch scramble at Tern, a six-person software company, it walks through gamed metrics, runaway budgets, hollowed-out test suites, construction-time invariants (`RLS`), prompt injection, portable `SKILL.md` and MCP tool-schema poisoning, OAuth 2.1 audience-bound MCP gateways, unredacted agent trace leaks, laptop coding-agent sandboxing, rubber-stamp AI reviewers, compacted-memory phantom approvals and `MEMORY.md` hygiene, approval fatigue, machine-speed velocity fuses, and live queue containment—with standalone quick-reference cards closing every chapter.
 
 **Live Website & Interactive Collateral Workbench:** [**kn0wnf0rit.github.io/subversive-agents**](https://kn0wnf0rit.github.io/subversive-agents/)  
-*(Browse chapters and vector diagrams, inspect and copy all 10 drop-in templates and 4 JSON schemas, explore the 5 Python labs, or [read the full book online](https://kn0wnf0rit.github.io/subversive-agents/Subversive-Agents.html).)*
+*(Browse chapters and vector diagrams, inspect and copy all 10 drop-in templates and 4 JSON schemas, explore the 6 Python labs, or [read the full book online](https://kn0wnf0rit.github.io/subversive-agents/Subversive-Agents.html).)*
 
-## Editions in This Repository (`v1.1 Expanded`)
+## Editions in This Repository (`v1.2 Expanded`)
 
-- [`Subversive-Agents.pdf`](Subversive-Agents.pdf) — Designed 6" × 9" illustrated edition with PDF sidebar bookmarks, linked contents, vector diagrams, and numbered sources.
+- [`Subversive-Agents.pdf`](Subversive-Agents.pdf) — Designed 6" × 9" illustrated edition with PDF sidebar bookmarks, linked contents, vector diagrams, per-chapter reference cards, and 20 numbered primary sources.
 - [`Subversive-Agents.epub`](Subversive-Agents.epub) — Reflowable EPUB 3 ebook edition with navigation and high-DPI diagrams.
 - [`Subversive-Agents.html`](Subversive-Agents.html) — Self-contained single-file responsive web edition (desktop, mobile, and dark-mode support, plus 6" × 9" `@media print` rules).
-- [`Subversive-Agents.md`](Subversive-Agents.md) — Complete combined Markdown manuscript with inline [`figures/`](figures/) SVG diagrams.
-- [`subversive-agents-companion.zip`](subversive-agents-companion.zip) — Single downloadable companion archive containing [`toolkit/`](toolkit/), [`examples/`](examples/), [`LICENSE-CODE`](LICENSE-CODE), and this `README.md` (also attached to the [`v1.1.0` GitHub Release](https://github.com/kn0wnf0rit/subversive-agents/releases/tag/v1.1.0)).
+- [`Subversive-Agents.md`](Subversive-Agents.md) — Complete combined Markdown manuscript canonically assembled from [`book/`](book/) and [`research/sources.json`](research/sources.json) with inline [`figures/`](figures/) SVG diagrams.
+- [`subversive-agents-companion.zip`](subversive-agents-companion.zip) — Single downloadable companion archive containing [`toolkit/`](toolkit/), [`examples/`](examples/), [`LICENSE-CODE`](LICENSE-CODE), and this `README.md` (also attached to the [`v1.2.0` GitHub Release](https://github.com/kn0wnf0rit/subversive-agents/releases/tag/v1.2.0)).
 
 ## Companion Toolkit (`toolkit/`)
 
@@ -37,7 +37,7 @@ Ten drop-in templates in [`toolkit/`](toolkit/README.md) pairing a copy-pasteabl
 
 ## Runnable Demonstrations (`examples/`)
 
-Five dependency-free Python demonstrations in [`examples/`](examples/README.md) using synthetic fixtures, simulated controllers, and stdlib `sqlite3` in memory (Python 3.10+, standard library only — **45 unit tests**, zero API keys or network calls):
+Six dependency-free Python demonstrations in [`examples/`](examples/README.md) using synthetic fixtures, simulated controllers, and stdlib `sqlite3` in memory (Python 3.10+, standard library only — **53 unit tests**, zero API keys or network calls):
 
 ```bash
 python examples/run.py
@@ -49,6 +49,7 @@ python toolkit/machine-readable/validate_schemas.py
 | :--- | :--- | :--- |
 | **Misleading metric** | `metric` | Raw closed-ticket celebration versus guarded controller requiring owner-accepted disposition receipts |
 | **Injected ticket** | `injection` | Unrestricted simulated send and cross-tenant read versus external `draft-only` and tenant-scoped gates |
+| **Pinned MCP & trace** | `supplychain` | Unpinned MCP tool-schema rug-pull and unredacted API-key trace leak versus SHA-256 schema pinning, OAuth 2.1 audience enforcement, Privacy Mode blocking, and pre-egress secret scrubbing |
 | **Echoed review** | `review` | Accepting a glowing prose summary versus deterministic row inspection catching `Cedar`'s `C-001` inside `Harbor`'s export |
 | **Stale approval** | `restart` | Trusting a compacted restart summary versus querying an external digest-bound decision store with idempotency deduplication |
 | **Queued incident** | `incident` | Revoking `launch-helper` while `REL-8841` sits queued in SQLite versus pausing consumers, snapshotting receiver truth, and running 5 negative staging breaker checks |
